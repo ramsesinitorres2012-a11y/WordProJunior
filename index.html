@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordProJunior - Aprende Word</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        azul: '#165DFF',
+                        verde: '#10B981',
+                        naranja: '#F59E0B',
+                        morado: '#8B5CF6',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .sombra {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .tarjeta:hover {
+                transform: scale(1.03);
+            }
+            .boton-magico {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="font-poppins bg-gradient-to-br from-blue-50 to-indigo-100">
+
+    <!-- ENCABEZADO -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <img src="logo.png" alt="Logo" class="h-12">
+            <nav class="hidden md:flex gap-6 font-semibold">
+                <a href="#inicio" class="text-gray-700 hover:text-azul">Inicio</a>
+                <a href="#guia" class="text-gray-700 hover:text-azul">Guía Rápida</a>
+                <a href="#pestanas" class="text-gray-700 hover:text-azul">Las Pestañas</a>
+                <a href="#juego" class="text-gray-700 hover:text-azul">¡Pon a prueba!</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECCION PRINCIPAL -->
+    <section id="inicio" class="py-16 px-4">
+        <div class="container mx-auto text-center max-w-4xl">
+            <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-gray-800 mb-6">
+                Bienvenidos a <span class="text-azul">WordProJunior</span> 🎓
+            </h2>
+            <p class="text-xl text-gray-600 mb-6">
+                Tu sitio oficial para aprender Microsoft Word. Diseñado especialmente para estudiantes de <strong>Primero de Secundaria</strong>. 
+                ¡Fácil, rápido y divertido! 🚀
+            </p>
+            
+            <button id="btnMagico" onclick="cambiarColor()" class="bg-azul hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-full text-lg sombra boton-magico mb-10">
+                ✨ ¡Tócame! ✨
+            </button>
+
+            <div class="bg-white p-6 rounded-2xl sombra inline-block">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Microsoft_Word_2013-2019_logo.svg/1200px-Microsoft_Word_2013-2019_logo.svg.png" alt="Logo Word" class="h-24 mx-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- GUIA RAPIDA -->
+    <section id="guia" class="py-12 px-4 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">🔧 Herramientas Básicas</h2>
+            <p class="text-center text-gray-600 mb-10 text-lg">Haz clic en cada cuadro para ver qué hace 👇</p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                
+                <div onclick="mostrarMensaje('Sirve para cambiar el tipo de letra, por ejemplo: Arial, Times New Roman, etc.')" class="bg-blue-50 p-6 rounded-xl sombra transition duration-300 tarjeta cursor-pointer">
+                    <h3 class="text-xl font-bold text-azul mb-2">🔤 Fuente o Tipo de Letra</h3>
+                    <p class="text-gray-700">Cambia el estilo de las palabras.</p>
+                </div>
+
+                <div onclick="mostrarMensaje('Aquí eliges qué tan grande o pequeña quieres tu letra.')" class="bg-blue-50 p-6 rounded-xl sombra transition duration-300 tarjeta cursor-pointer">
+                    <h3 class="text-xl font-bold text-azul mb-2">📏 Tamaño</h3>
+                    <p class="text-gray-700">Aumenta o disminuye el tamaño.</p>
+                </div>
+
+                <div onclick="mostrarMensaje('Hace la letra más oscura y gruesa. Atajo: Ctrl + N')" class="bg-indigo-50 p-6 rounded-xl sombra transition duration-300 tarjeta cursor-pointer">
+                    <h3 class="text-xl font-bold text-indigo-500 mb-2">🅱️ Negrita</h3>
+                    <p class="text-gray-700">Para resaltar títulos o palabras importantes.</p>
+                </div>
+
+                <div onclick="mostrarMensaje('Inclina la letra hacia la derecha. Atajo: Ctrl + K')" class="bg-indigo-50 p-6 rounded-xl sombra transition duration-300 tarjeta cursor-pointer">
+                    <h3 class="text-xl font-bold text-indigo-500 mb-2">🅸 Cursiva</h3>
+                    <p class="text-gray-700">Se usa para citas o nombres de libros.</p>
+                </div>
+                
+                <div onclick="mostrarMensaje('Pone una línea debajo de la palabra. Atajo: Ctrl + S')" class="bg-purple-50 p-6 rounded-xl sombra transition duration-300 tarjeta cursor-pointer">
+                    <h3 class="text-xl font-bold text-morado mb-2">🆄 Subrayado</h3>
+                    <p class="text-gray-700">Para destacar información clave.</p>
+                </div>
+
+                <div onclick="mostrarMensaje('Cambia el color de la tinta de tus letras.')" class="bg-purple-50 p-6 rounded-xl sombra transition duration-300 tarjeta cursor-pointer">
+                    <h3 class="text-xl font-bold text-morado mb-2">🎨 Color de Fuente</h3>
+                    <p class="text-gray-700">Dale vida y color a tus trabajos.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LAS PESTAÑAS -->
+    <section id="pestanas" class="py-16 px-4 bg-gray-50">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">📑 ¿Qué hay en cada Pestaña?</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="bg-white p-6 rounded-xl sombra border-t-4 border-azul">
+                    <h3 class="text-xl font-bold text-azul mb-3">Inicio 🏠</h3>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• Portapapeles (Cortar, Copiar, Pegar)</li>
+                        <li>• Fuente (Letra, tamaño, negrita)</li>
+                        <li>• Párrafo (Alinear, viñetas)</li>
+                        <li>• Estilos rápidos</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl sombra border-t-4 border-verde">
+                    <h3 class="text-xl font-bold text-verde mb-3">Insertar ➕</h3>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• Tablas (Cuadros)</li>
+                        <li>• Imágenes y Fotos</li>
+                        <li>• Formas (Figuras geométricas)</li>
+                        <li>• WordArt (Letras bonitas)</li>
+                        <li>• Encabezado y Pie de página</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl sombra border-t-4 border-naranja">
+                    <h3 class="text-xl font-bold text-naranja mb-3">Diseño 🎨</h3>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• Márgenes de la hoja</li>
+                        <li>• Orientación (Vertical / Horizontal)</li>
+                        <li>• Color de página</li>
+                        <li>• Bordes de página</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCION DEL JUEGO -->
+    <section id="juego" class="py-16 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">🧠 ¡Pon a prueba lo que aprendiste!</h2>
+            
+            <div class="bg-white rounded-2xl p-8 sombra border-l-8 border-morado">
+                <h3 class="text-2xl font-bold text-morado mb-4">Pregunta 1: ¿Qué herramienta usamos para poner la letra inclinada?</h3>
+                
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <button onclick="verificarRespuesta(this, false)" class="boton-respuesta bg-red-100 hover:bg-red-200 p-4 rounded-lg font-bold">Negrita</button>
+                    <button onclick="verificarRespuesta(this, true)" class="boton-respuesta bg-green-100 hover:bg-green-200 p-4 rounded-lg font-bold">Cursiva</button>
+                    <button onclick="verificarRespuesta(this, false)" class="boton-respuesta bg-yellow-100 hover:bg-yellow-200 p-4 rounded-lg font-bold">Subrayado</button>
+                    <button onclick="verificarRespuesta(this, false)" class="boton-respuesta bg-blue-100 hover:bg-blue-200 p-4 rounded-lg font-bold">Tamaño</button>
+                </div>
+
+                <p id="resultado" class="text-center mt-6 text-xl font-bold"></p>
+            </div>
+
+            <div class="text-center mt-10">
+                <button onclick="saludar()" class="bg-verde hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full text-lg sombra transition">
+                    🎉 ¡Terminé la lección!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="bg-gray-800 text-white py-8 text-center">
+        <p class="text-xl font-bold">WordProJunior © 2026</p>
+        <p class="text-sm opacity-75 mt-2">Material educativo para Primero de Secundaria 💻</p>
+    </footer>
+
+    <!-- CODIGO PARA INTERACTUAR -->
+    <script>
+        function cambiarColor() {
+            const boton = document.getElementById('btnMagico');
+            const colores = ['#165DFF', '#10B981', '#F59E0B', '#8B5CF6', '#EF4444'];
+            const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+            boton.style.backgroundColor = colorAleatorio;
+            boton.innerHTML = "🎉 ¡Genial! 🎉";
+        }
+
+        function mostrarMensaje(texto) {
+            alert("ℹ️ " + texto);
+        }
+
+        function verificarRespuesta(boton, esCorrecta) {
+            document.querySelectorAll('.boton-respuesta').forEach(btn => {
+                btn.style.border = "none";
+            });
+            
+            if(esCorrecta) {
+                boton.style.border = "5px solid green";
+                document.getElementById('resultado').innerHTML = "✅ ¡Muy bien! Esa es la correcta";
+                document.getElementById('resultado').style.color = "green";
+            } else {
+                boton.style.border = "5px solid red";
+                document.getElementById('resultado').innerHTML = "❌ ¡Ups! Intenta de nuevo";
+                document.getElementById('resultado').style.color = "red";
+            }
+        }
+
+        function saludar() {
+            alert("🚀 ¡Excelente trabajo! Bienvenido al equipo de WordProJunior.");
+        }
+    </script>
+
+</body>
+</html>
